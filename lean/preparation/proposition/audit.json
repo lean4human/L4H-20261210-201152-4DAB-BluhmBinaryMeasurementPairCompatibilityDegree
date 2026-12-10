@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included and k equal to one gives two binary measurements. The positive bound on k excludes division by zero.",
+      "clause": "dimension-and-outcomes",
+      "conclusion": "The minimum and attainment conditions both occur inside the same universal binders, so they are required for every allowed dimension and outcome count.",
+      "definitions": "The numeral two in the outcome pattern counts outcomes of the first POVM. The second POVM has exactly k plus one labelled outcomes.",
+      "dependencies": "The size of effects comes from BluhmMeasurementEffect. Lines 61 to 64 use the two finite index types described by the source.",
+      "hypotheses": "The dimension and positivity bounds are the only numerical restrictions on d and k. The target imposes neither equality between them nor an upper bound.",
+      "nonvacuity": "The pair d equal to two and k equal to one is an allowed parameter choice, and uniform effects give normalized measurements of both sizes for every choice.",
+      "quantifiers": "The two natural-number binders range independently over every dimension d at least two and every positive k.",
+      "scope_and_credit": "The introduction at Eq. (7) supplies the dimension bound and Conjecture 6.6 supplies k and the measurement sizes. The five paper authors proposed the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the source’s one-based outcome labels the Lean indices are shifted by one. Zero effects still count among the stipulated labels.",
+      "clause": "measurement-effects",
+      "conclusion": "The predicate admits exactly the finite complex POVMs used to form the set of degrees, through its applications to E and F on line 37.",
+      "definitions": "BluhmMeasurementEffect uses complex square matrices indexed by Fin d. The predicate requires positive semidefiniteness and equality of the sum to the identity.",
+      "dependencies": "Matrix.PosSemidef, matrix identity, and the finite sums in Mathlib supply the matrix positivity and normalization conditions.",
+      "hypotheses": "Positivity is non-strict. Effects may be zero, biased, or nonprojective, and there is no commutation assumption on either POVM.",
+      "nonvacuity": "The constant effect equal to the identity divided by the number of outcomes gives a valid POVM for each of the two positive outcome counts.",
+      "quantifiers": "For each of the two given outcome sets, positivity is required for every labelled effect and one sum ranges over all of that measurement’s outcomes.",
+      "scope_and_credit": "The POVM convention comes from section 2.3 on page 12 and applies to all pairs in the conjecture, including the specific witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s equal to zero both POVMs are uniform. At s equal to one each effect is unchanged by the operation.",
+      "clause": "uniform-noise",
+      "conclusion": "The first noisy effect has identity contribution weighted by one half and the second by one over k plus one, each multiplied by one minus s.",
+      "definitions": "For a measurement indexed by Fin m the noise adds the scalar multiple of the identity with coefficient one over m, mixed with the original effect.",
+      "dependencies": "The outer scalar actions are real and the inner identity coefficient is complex with zero imaginary part, as required for complex matrices.",
+      "hypotheses": "The set bounds s in the closed interval from zero to one. The two instantiations have positive denominators two and k plus one.",
+      "nonvacuity": "The uniform endpoint is feasible via a joint POVM with every effect equal to the identity divided by twice the second outcome count.",
+      "quantifiers": "The feasible-parameter set ranges over one real scalar s and passes that same scalar to both calls of bluhmNoisyPOVM.",
+      "scope_and_credit": "Definition 2.15 on page 13 fixes the uniform white-noise convention. The common parameter is the one in Definition 2.16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With k equal to one each marginal sums two joint effects. The labelling shift preserves the roles of the two indices in every case.",
+      "clause": "joint-measurement-and-marginals",
+      "conclusion": "Compatibility of the noisy measurements is the existence of the stated joint POVM, with equality of matrices at each marginal entry.",
+      "definitions": "The product-indexed family is itself a POVM. Summing over b gives the first marginal and summing over a gives the second marginal.",
+      "dependencies": "bluhmPairCompatible uses the common bluhmIsPOVM predicate and applies to the noisy tuples in the definition of bluhmPairFeasible.",
+      "hypotheses": "The same family must have positive semidefinite effects, total sum equal to the identity, and satisfy both marginal equalities simultaneously.",
+      "nonvacuity": "For the noisy endpoint at s equal to zero a constant joint effect gives both uniform marginals and the required total identity.",
+      "quantifiers": "There exists one matrix family on the Cartesian product. Both marginal conditions then quantify over every label of the relevant original measurement.",
+      "scope_and_credit": "This is the two-measurement instance of Definition 2.13 on page 12, with the pairwise marginals inherited from that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the parameter interval are admitted when the marginal constraints hold. The definition includes already compatible pairs of degree one.",
+      "clause": "compatibility-degree-and-minimum",
+      "conclusion": "The set of feasible parameters is compact as the projection of a closed bounded finite-dimensional feasible set. Its supremum is its maximum and IsLeast of the image requires its minimum.",
+      "definitions": "The pair degree uses the supremum of its feasible set. The image set consists of those degrees for pairs satisfying both POVM conditions.",
+      "dependencies": "Finite matrix spaces, the closed positive cone, and continuous marginal equalities justify the maximum interpretation of sSup for the valid pairs.",
+      "hypotheses": "The feasible set is nonempty by the uniform endpoint. The parameter interval and the normalization of positive joint effects give bounded variables.",
+      "nonvacuity": "The possible joint effects are bounded between zero and the identity. The retained uniform endpoint supplies a feasible member for every pair.",
+      "quantifiers": "For fixed d and k the innermost set ranges over all feasible real parameters, and the outer set ranges over every admissible E and F of the fixed sizes.",
+      "scope_and_credit": "Definition 2.16 on page 13 uses both extrema in this order. The outer claim ranges over all complex POVMs including those outside the witness family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to one the value is one over the square root of two. The two printed expressions agree there as well as for larger k.",
+      "clause": "value-of-the-minimum",
+      "conclusion": "The c on line 60 is the same value tested for the universal minimum and the explicit witness at lines 65 and 66.",
+      "definitions": "The local c is the real quotient with numerator k minus one plus the square root of k plus one, divided by twice k. Rationalizing gives the second printed form.",
+      "dependencies": "Real.sqrt and the elementary identity k equals the difference between k plus one and one to factor the denominator connect the two printed forms.",
+      "hypotheses": "Casting k to a real number places subtraction, the square root, multiplication, and division in the reals. Positivity of k makes the quotient well-defined.",
+      "nonvacuity": "The second formula gives a positive number below one for every positive k, consistent with the admissible parameter interval.",
+      "quantifiers": "One real threshold is defined for each positive k, inside the binders for all admissible d and k, with no dependence on d.",
+      "scope_and_credit": "Equation (7) and Conjecture 6.6 print the numerator with minus one. The first fraction in section 7.3 omits that term, while its second fraction agrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first witness has these same two qubit blocks for every k and is used without a complementary block at d equal to two.",
+      "clause": "hadamard-witness",
+      "conclusion": "The resulting matrices are the positive and negative Hadamard basis projections in the printed order, with sum the two-dimensional identity.",
+      "definitions": "For effect zero every entry is one half. For effect one the two diagonal entries are one half and both off-diagonal entries are minus one half.",
+      "dependencies": "The equality of coordinate indices selects the diagonal entries. The test that the first outcome has index zero adds its positive off-diagonal entries.",
+      "hypotheses": "The first pair of effects is the pair specified in the original conjecture. The matrix indices and outcome indices use Lean’s zero-based convention.",
+      "nonvacuity": "Each block projects onto a unit vector from the Hadamard basis, so each is positive semidefinite and both effects form a valid qubit POVM.",
+      "quantifiers": "The first witness has two labelled effects, each constructed over both coordinate indices of a two-by-two matrix.",
+      "scope_and_credit": "Theorem 6.5 and Conjecture 6.6 on page 43 print the same two Hadamard projections. The conjecture retains their order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to one there are only the two projections. For larger k the count of additional zero blocks is exactly k minus one.",
+      "clause": "computational-witness",
+      "conclusion": "The first two effects and the following k minus one zero blocks give the printed computational-basis qubit POVM in exactly its order.",
+      "definitions": "Effect zero has a single one in the bottom right corner. Effect one has a single one in the top left corner. Every other entry is zero.",
+      "dependencies": "bluhmComputationalEffect gives zero whenever neither coordinate-and-label test holds. The instantiation on line 64 fixes its number of outcomes.",
+      "hypotheses": "The positive bound on k guarantees two indices. The source permits zero effects, so padding up to the required outcome count is valid.",
+      "nonvacuity": "The two complementary coordinate projections are positive semidefinite and sum to the identity. The padded outcomes preserve both facts.",
+      "quantifiers": "The second witness has k plus one effects. The first two indexes select coordinate projections and all subsequent indexes give the zero block.",
+      "scope_and_credit": "Page 43 prints the zero padding on F. The introduction’s prose on page 5 assigns it to Hadamard, so the displayed source at the conjecture fixes the witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d equal to two the complementary block is empty. For d larger than two a padded F effect can still have a nonzero uniform complementary block.",
+      "clause": "higher-dimensional-extension",
+      "conclusion": "Compression sends any parent to one for the qubit blocks, and direct sum with the uniform parent on the complement extends any qubit parent. This preserves each feasible s.",
+      "definitions": "The leading two-by-two block is the qubit effect. Outside this block the scalar identity contributes only on the complementary diagonal, so all cross entries vanish.",
+      "dependencies": "The embedding uses Fin indices and a scalar identity. Parent compression preserves positivity and the equality of marginals, and the reverse direct sum satisfies the same equations.",
+      "hypotheses": "The hypothesis d at least two guarantees an intact leading qubit block. The complement is filled with the uniform effects for the corresponding measurement.",
+      "nonvacuity": "The complementary effects are positive and sum to its identity for each measurement. The uniform parent supplies the complementary marginals throughout the parameter interval.",
+      "quantifiers": "The extension is used for every admissible d and for each outcome of each measurement, with the outcome count m specialized separately for E and F.",
+      "scope_and_credit": "The conjecture prints two-dimensional matrices alongside an all-dimensional claim. The uniform complement is the formalization’s explicit extension of those matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness feasibility condition covers its endpoint c. At k equal to one the numerical value is the known binary boundary from Proposition 2.18 part 7.",
+      "clause": "global-lower-bound-and-attainment",
+      "conclusion": "The conjunction captures the direction of the universal lower bound and the opposite bound from the attaining example, together with feasibility at the exact threshold.",
+      "definitions": "IsLeast requires c to lie in the set of degrees and to be at most each of its members. IsGreatest requires c to be feasible for the displayed pair and to bound all its feasible parameters.",
+      "dependencies": "The last conjunction uses the previously defined image and feasible sets, the two witness definitions, and the real threshold on line 60.",
+      "hypotheses": "The explicit witnesses are required to satisfy both POVM predicates. Their feasible set uses the shared s and the same joint measurement predicate as the general degree.",
+      "nonvacuity": "The explicit witness supplies an actual pair, and its greatest feasible value agrees with its pair degree, independently of the existence asserted by IsLeast.",
+      "quantifiers": "For every d and k in range the bound applies to all legal pairs, and the specified E and F for that d and k must attain it.",
+      "scope_and_credit": "Conjecture 6.6 asks for the complex universal minimum and gives a maximizing-incompatibility pair. Theorem 6.5 settles the real qubit minimum only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f833798be61796a1688af108431853627ad1fd5ff6a903005f4394f1e0233d08",
+  "repository": "lean4human/L4H-20261210-201152-4DAB-BluhmBinaryMeasurementPairCompatibilityDegree",
+  "reviewer_operation": "site-review-j3PjI_wrLyJTSytcAATfLPfIQpXj3xILv1zx2Jh-4wY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original query is Conjecture 6.6 of arXiv:2512.17706v1 on page 43. Equation (7) fixes the all-dimensional quantification and Definitions 2.13, 2.15, and 2.16 fix joint measurability and both extrema. The paired bilingual publication fields give both POVM normalization conditions, the common noise parameter and two marginal equations, both formulas for the threshold, the two qubit measurements, and their uniform complementary extension. The exact frozen clauses cover these components and the final Lean conjunction requires both the global minimum and attainment by the given pair. Compression and the uniform joint measurement on the complement preserve the witness’s feasible parameters. The original all-dimensional complex conjecture is attributed to the five paper authors and its page 51 qubit subquestion is recorded with the same source.",
+  "source_digest": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3",
+  "target_id": "proposition"
+}
