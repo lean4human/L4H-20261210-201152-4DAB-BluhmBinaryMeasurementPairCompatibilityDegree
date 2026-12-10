@@ -24,6 +24,30 @@
           "value": "这一数值给出在任意至少为二维的系统中，为保证加入均匀白噪声后的两项测量总能由一个联合测量实现，最多可以保留的原测量比例。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two uses the original qubit matrices with empty complement, and k equal to one removes the padding and gives the two-binary measurement threshold. The closed parameter interval includes both noise endpoints.",
+        "correspondence": {
+          "conclusion": "Every admissible pair has degree at least the stated c, and the specified Hadamard and padded computational pair extends to a pair whose greatest feasible parameter is exactly c.",
+          "correspondence": "Finite index types encode the outcome sets. Supremum for valid pairs agrees with the source maximum by compactness, IsLeast encodes the global minimum, and IsGreatest checks actual feasibility and sharpness for the explicit pair.",
+          "definitions": "Section 2.3 defines the finite complex POVMs, joint-POVM marginals, common uniform noise, maximum feasible parameter, and minimum across measurement tuples.",
+          "hypotheses": "The frame is a complex d-dimensional system for every integer d at least two, with a two-outcome POVM and a k-plus-one-outcome POVM for every positive integer k.",
+          "reviewer": "site-review-j3PjI_wrLyJTSytcAATfLPfIQpXj3xILv1zx2Jh-4wY",
+          "scope": "The original authors’ conjecture is the full complex all-dimensional statement. The real and complex qubit equality on page 51 is its dimension-two subquestion, while the four-measurement conjecture is a separate source statement.",
+          "source_statement": "Bluhm et al., arXiv:2512.17706v1, Conjecture 6.6 on page 43, with the dimension range in Eq. (7) on page 5 and the qubit subquestion in section 7.3 on page 51."
+        },
+        "dependencies": "The target imports Mathlib for finite matrix algebra, complex positive semidefiniteness, real square roots, finite sums, supremum, and order extrema. The source identification uses the cited definitions and Conjecture 6.6.",
+        "domains": "The dimensions and outcome parameter are natural numbers under the stated bounds, effects are finite square complex matrices, and the noise parameter is a real number in the closed unit interval.",
+        "evidence": {
+          "audit_sha256": "7bafa944ae9416dbb76159ffbafe270152b14efbb4699656f91e0fb4c7a28c42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f833798be61796a1688af108431853627ad1fd5ff6a903005f4394f1e0233d08"
+        },
+        "nonvacuity": "Uniform measurements are valid for each outcome size, and the uniform joint POVM realizes the fully noisy parameter for every pair. The displayed qubit projections and complementary uniform effects give legal candidate measurements.",
+        "preparer": "site-publication-05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
+        "reviewer": "site-review-j3PjI_wrLyJTSytcAATfLPfIQpXj3xILv1zx2Jh-4wY",
+        "source_sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3",
+        "target_digest": "6273cd1821d0871bd86566280f00c29d9bebc3be0f9c0cf6fc9e434a3a8f4994"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
         "sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6273cd1821d0871bd86566280f00c29d9bebc3be0f9c0cf6fc9e434a3a8f4994"
     }
   }
