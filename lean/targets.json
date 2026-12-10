@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201152-4DAB-BluhmBinaryMeasurementPairCompatibilityDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s_{\\mathbb{C}}(E,F)$ be the largest $s\\in[0,1]$ for which the noisy pair is compatible. Let $s_{\\mathbb{C}}(d,2,(2,k+1))$ be the minimum of this degree over all pairs of the specified sizes.\n\nDoes the following equality hold for every $d\\ge 2$ and $k\\ge 1$, with the minimum attained by the pair below?\n\n$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$\n\nOn the first two coordinates use the Hadamard projections and the computational-basis projections in the following order.\n\n$$\nE^{(2)}=\\left(\n\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\n\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n\\right),\n$$\n\n$$\nF^{(2)}=\\left(\n\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix},\n\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\n\\underbrace{0_2,\\ldots,0_2}_{k-1\\text{ zero effects}}\n\\right).\n$$\n\nExtend both measurements by uniform effects on the orthogonal complement, where $I_0$ denotes the empty block. This gives the candidate minimizing pair on $\\mathbb C^d$.\n\n$$\nE_a=E_a^{(2)}\\oplus\\frac{I_{d-2}}{2},\\qquad\nF_b=F_b^{(2)}\\oplus\\frac{I_{d-2}}{k+1}.\n$$",
+          "title": "Bluhm et al.’s Conjecture 6.6 on the minimum compatibility degree of a binary measurement paired with a finite measurement",
+          "value": "The value would give the largest fraction of both original measurements that can always be retained while uniform white noise guarantees a joint measurement, for every dimension at least two."
+        },
+        "zh": {
+          "statement": "记 $s_{\\mathbb{C}}(E,F)$ 为使这对加噪测量相容的最大 $s\\in[0,1]$，记 $s_{\\mathbb{C}}(d,2,(2,k+1))$ 为该相容度在上述所有测量对上的最小值。\n\n对每个 $d\\ge 2$ 和 $k\\ge 1$，下式是否成立，并且最小值由下述测量对达到？\n\n$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$\n\n在前两个坐标张成的子空间上，按下列顺序使用 Hadamard 基投影与计算基投影。$F^{(2)}$ 的后 $k-1$ 个效应为零。\n\n$$\nE^{(2)}=\\left(\n\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\n\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n\\right),\n$$\n\n$$\nF^{(2)}=\\left(\n\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix},\n\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\n\\underbrace{0_2,\\ldots,0_2}_{k-1}\n\\right).\n$$\n\n在正交补上用均匀效应扩充两项测量，其中 $I_0$ 表示空块。所得 $\\mathbb{C}^d$ 上的候选测量对为\n\n$$\nE_a=E_a^{(2)}\\oplus\\frac{I_{d-2}}{2},\\qquad\nF_b=F_b^{(2)}\\oplus\\frac{I_{d-2}}{k+1}.\n$$",
+          "title": "Bluhm 等人关于一项二结果测量与另一项有限结果测量最小相容度的猜想 6.6",
+          "value": "这一数值给出在任意至少为二维的系统中，为保证加入均匀白噪声后的两项测量总能由一个联合测量实现，最多可以保留的原测量比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "§6.2, p. 43, Conjecture 6.6. See Eq. (7) on p. 5 for the dimension range and §7.3 on p. 51 for the qubit subcase.",
+        "path": "README.md",
+        "prior_credit": "Theorem 6.5 establishes the value for real qubit measurements and gives the Hadamard and padded computational-basis pair. Its compatibility degree remains the same over the complex field and under the stated extension to higher dimensions. Section 7.1 gives numerical evidence for the universal complex lower bound.",
+        "revision": "05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
+        "sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3"
+      },
+      "state": "preparing",
+      "target_digest": "6273cd1821d0871bd86566280f00c29d9bebc3be0f9c0cf6fc9e434a3a8f4994"
+    }
+  }
 }
