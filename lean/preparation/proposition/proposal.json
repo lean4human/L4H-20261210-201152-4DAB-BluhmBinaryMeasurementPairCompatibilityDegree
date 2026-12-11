@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following equality hold for every $d\\ge 2$ and $k\\ge 1$, with the minimum attained by the pair below?",
+      "id": "dimension-and-outcomes",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix integers $d\\ge 2$ and $k\\ge 1$. Let $E=(E_1,E_2)$ and $F=(F_1,\\ldots,F_{k+1})$ be positive operator-valued measures (POVMs) on $\\mathbb{C}^d$. Their effects are positive semidefinite complex matrices with $\\sum_a E_a=I_d$ and $\\sum_b F_b=I_d$. Zero effects are allowed.",
+      "id": "measurement-effects",
+      "lean_fragment": "abbrev BluhmMeasurementEffect (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\n/-- A finite complex POVM. -/\ndef bluhmIsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → BluhmMeasurementEffect d) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\in[0,1]$, add uniform white noise using the same parameter for both measurements.\n\n$$\nE_a(s)=sE_a+(1-s)\\frac{I_d}{2},\\qquad\nF_b(s)=sF_b+(1-s)\\frac{I_d}{k+1}.\n$$",
+      "id": "uniform-noise",
+      "lean_fragment": "noncomputable def bluhmNoisyPOVM {d m : ℕ} (s : ℝ)\n    (M : Fin m → BluhmMeasurementEffect d) : Fin m → BluhmMeasurementEffect d :=\n  fun a => s • M a + (1 - s) • ((1 / (m : ℂ)) • (1 : BluhmMeasurementEffect d))\n\nnoncomputable def bluhmPairFeasible {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : Set ℝ :=\n  {s | s ∈ Set.Icc 0 1 ∧ bluhmPairCompatible (bluhmNoisyPOVM s E) (bluhmNoisyPOVM s F)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The noisy pair is compatible if there is a joint POVM $(J_{a,b})_{1\\le a\\le 2,\\ 1\\le b\\le k+1}$ on $\\mathbb{C}^d$ with the two marginals below. Each $J_{a,b}$ is positive semidefinite and $\\sum_{a,b}J_{a,b}=I_d$.\n\n$$\nE_a(s)=\\sum_{b=1}^{k+1}J_{a,b}\\quad (a=1,2),\\qquad\nF_b(s)=\\sum_{a=1}^2 J_{a,b}\\quad (b=1,\\ldots,k+1).\n$$",
+      "id": "joint-measurement-and-marginals",
+      "lean_fragment": "/-- The two noisy POVMs must be marginals of the same joint POVM. -/\ndef bluhmPairCompatible {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : Prop :=\n  ∃ J : Fin 2 × Fin m → BluhmMeasurementEffect d,\n    bluhmIsPOVM J ∧\n      (∀ a, E a = ∑ b, J (a, b)) ∧\n      (∀ b, F b = ∑ a, J (a, b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_{\\mathbb{C}}(E,F)$ be the largest $s\\in[0,1]$ for which the noisy pair is compatible. Let $s_{\\mathbb{C}}(d,2,(2,k+1))$ be the minimum of this degree over all pairs of the specified sizes.",
+      "id": "compatibility-degree-and-minimum",
+      "lean_fragment": "noncomputable def bluhmPairFeasible {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : Set ℝ :=\n  {s | s ∈ Set.Icc 0 1 ∧ bluhmPairCompatible (bluhmNoisyPOVM s E) (bluhmNoisyPOVM s F)}\n\nnoncomputable def bluhmPairCompatibilityDegree {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : ℝ :=\n  sSup (bluhmPairFeasible E F)\n\ndef bluhmPairCompatibilityDegrees (d m : ℕ) : Set ℝ :=\n  {t | ∃ (E : Fin 2 → BluhmMeasurementEffect d) (F : Fin m → BluhmMeasurementEffect d),\n    bluhmIsPOVM E ∧ bluhmIsPOVM F ∧ bluhmPairCompatibilityDegree E F = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$",
+      "id": "value-of-the-minimum",
+      "lean_fragment": "  ∀ (d k : ℕ), 2 ≤ d → 1 ≤ k →\n    let c := ((k : ℝ) - 1 + Real.sqrt ((k : ℝ) + 1)) / (2 * (k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the first two coordinates use the Hadamard projections and the computational-basis projections in the following order.\n\n$$\nE^{(2)}=\\left(\n\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\n\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n\\right),\n$$",
+      "id": "hadamard-witness",
+      "lean_fragment": "/-- The two Hadamard projections in the order printed in Conjecture 6.6. -/\nnoncomputable def bluhmHadamardEffect (a : Fin 2) : BluhmMeasurementEffect 2 :=\n  Matrix.of fun i j => if a.val = 0 ∨ i = j then (1 / 2 : ℂ) else -(1 / 2 : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF^{(2)}=\\left(\n\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix},\n\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\n\\underbrace{0_2,\\ldots,0_2}_{k-1\\text{ zero effects}}\n\\right).\n$$",
+      "id": "computational-witness",
+      "lean_fragment": "/-- The projections onto the second and first coordinate, followed by zero effects. -/\nnoncomputable def bluhmComputationalEffect {m : ℕ} (b : Fin m) : BluhmMeasurementEffect 2 :=\n  Matrix.of fun i j =>\n    if (b.val = 0 ∧ i.val = 1 ∧ j.val = 1) ∨ (b.val = 1 ∧ i.val = 0 ∧ j.val = 0) then 1\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extend both measurements by uniform effects on the orthogonal complement, where $I_0$ denotes the empty block. This gives the candidate minimizing pair on $\\mathbb C^d$.\n\n$$\nE_a=E_a^{(2)}\\oplus\\frac{I_{d-2}}{2},\\qquad\nF_b=F_b^{(2)}\\oplus\\frac{I_{d-2}}{k+1}.\n$$",
+      "id": "higher-dimensional-extension",
+      "lean_fragment": "/-- Use the leading qubit block and the uniform effect on the orthogonal complement. -/\nnoncomputable def bluhmEmbedQubitEffect (d m : ℕ) (A : BluhmMeasurementEffect 2) :\n    BluhmMeasurementEffect d :=\n  let uniform := (1 / (m : ℂ)) • (1 : BluhmMeasurementEffect d)\n  Matrix.of fun i j =>\n    if h : i.val < 2 ∧ j.val < 2 then A ⟨i.val, h.1⟩ ⟨j.val, h.2⟩\n    else uniform i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every $d\\ge 2$ and $k\\ge 1$, with the minimum attained by the pair below?\n\n$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$",
+      "id": "global-lower-bound-and-attainment",
+      "lean_fragment": "    IsLeast (bluhmPairCompatibilityDegrees d (k + 1)) c ∧\n      bluhmIsPOVM E ∧ bluhmIsPOVM F ∧ IsGreatest (bluhmPairFeasible E F) c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture identifies the sharp threshold across all complex pairs with a binary first measurement and a finite second measurement in each dimension at least two. It gives an explicit pair attaining the threshold.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron, and Ion Nechita posed Conjecture 6.6. Their Theorem 6.5 settles the real qubit case, and section 7.1 records numerical evidence for the complex bound.",
+      "motivation": "The compatibility degree measures how much of two quantum measurements can be retained after adding uniform white noise and still be realized by one joint measurement.",
+      "statement": "Let $s_{\\mathbb{C}}(E,F)$ be the largest $s\\in[0,1]$ for which the noisy pair is compatible. Let $s_{\\mathbb{C}}(d,2,(2,k+1))$ be the minimum of this degree over all pairs of the specified sizes.\n\nDoes the following equality hold for every $d\\ge 2$ and $k\\ge 1$, with the minimum attained by the pair below?\n\n$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$\n\nOn the first two coordinates use the Hadamard projections and the computational-basis projections in the following order.\n\n$$\nE^{(2)}=\\left(\n\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\n\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n\\right),\n$$\n\n$$\nF^{(2)}=\\left(\n\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix},\n\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\n\\underbrace{0_2,\\ldots,0_2}_{k-1\\text{ zero effects}}\n\\right).\n$$\n\nExtend both measurements by uniform effects on the orthogonal complement, where $I_0$ denotes the empty block. This gives the candidate minimizing pair on $\\mathbb C^d$.\n\n$$\nE_a=E_a^{(2)}\\oplus\\frac{I_{d-2}}{2},\\qquad\nF_b=F_b^{(2)}\\oplus\\frac{I_{d-2}}{k+1}.\n$$",
+      "title": "Bluhm et al.’s Conjecture 6.6 on the minimum compatibility degree of a binary measurement paired with a finite measurement"
+    },
+    "zh": {
+      "contribution": "猜想给出任意至少二维的复空间上，一项二结果测量与另一项有限结果测量的精确最小相容度，并指定达到该值的测量对。",
+      "credit": "猜想 6.6 由 Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 与 Ion Nechita 提出。同篇定理 6.5 解决实量子比特情形，第 7.1 节提供复数情形下界的数值证据。",
+      "motivation": "相容度衡量向两项量子测量加入均匀白噪声后，仍可用同一联合测量实现时最多能保留多少原测量。",
+      "statement": "记 $s_{\\mathbb{C}}(E,F)$ 为使这对加噪测量相容的最大 $s\\in[0,1]$，记 $s_{\\mathbb{C}}(d,2,(2,k+1))$ 为该相容度在上述所有测量对上的最小值。\n\n对每个 $d\\ge 2$ 和 $k\\ge 1$，下式是否成立，并且最小值由下述测量对达到？\n\n$$\ns_{\\mathbb{C}}(d,2,(2,k+1))=c_k,\\qquad\nc_k=\\frac{k-1+\\sqrt{k+1}}{2k}\n=\\frac12\\left(1+\\frac{1}{1+\\sqrt{k+1}}\\right)\n$$\n\n在前两个坐标张成的子空间上，按下列顺序使用 Hadamard 基投影与计算基投影。$F^{(2)}$ 的后 $k-1$ 个效应为零。\n\n$$\nE^{(2)}=\\left(\n\\frac12\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\n\\frac12\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}\n\\right),\n$$\n\n$$\nF^{(2)}=\\left(\n\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix},\n\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix},\n\\underbrace{0_2,\\ldots,0_2}_{k-1}\n\\right).\n$$\n\n在正交补上用均匀效应扩充两项测量，其中 $I_0$ 表示空块。所得 $\\mathbb{C}^d$ 上的候选测量对为\n\n$$\nE_a=E_a^{(2)}\\oplus\\frac{I_{d-2}}{2},\\qquad\nF_b=F_b^{(2)}\\oplus\\frac{I_{d-2}}{k+1}.\n$$",
+      "title": "Bluhm 等人关于一项二结果测量与另一项有限结果测量最小相容度的猜想 6.6"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201152-4DAB-BluhmBinaryMeasurementPairCompatibilityDegree",
+  "review_scope": {
+    "boundary_cases": "Dimension two uses the original qubit matrices with empty complement, and k equal to one removes the padding and gives the two-binary measurement threshold. The closed parameter interval includes both noise endpoints.",
+    "correspondence": {
+      "conclusion": "Every admissible pair has degree at least the stated c, and the specified Hadamard and padded computational pair extends to a pair whose greatest feasible parameter is exactly c.",
+      "correspondence": "Finite index types encode the outcome sets. Supremum for valid pairs agrees with the source maximum by compactness, IsLeast encodes the global minimum, and IsGreatest checks actual feasibility and sharpness for the explicit pair.",
+      "definitions": "Section 2.3 defines the finite complex POVMs, joint-POVM marginals, common uniform noise, maximum feasible parameter, and minimum across measurement tuples.",
+      "hypotheses": "The frame is a complex d-dimensional system for every integer d at least two, with a two-outcome POVM and a k-plus-one-outcome POVM for every positive integer k.",
+      "reviewer": "site-review-j3PjI_wrLyJTSytcAATfLPfIQpXj3xILv1zx2Jh-4wY",
+      "scope": "The original authors’ conjecture is the full complex all-dimensional statement. The real and complex qubit equality on page 51 is its dimension-two subquestion, while the four-measurement conjecture is a separate source statement.",
+      "source_statement": "Bluhm et al., arXiv:2512.17706v1, Conjecture 6.6 on page 43, with the dimension range in Eq. (7) on page 5 and the qubit subquestion in section 7.3 on page 51."
+    },
+    "dependencies": "The target imports Mathlib for finite matrix algebra, complex positive semidefiniteness, real square roots, finite sums, supremum, and order extrema. The source identification uses the cited definitions and Conjecture 6.6.",
+    "domains": "The dimensions and outcome parameter are natural numbers under the stated bounds, effects are finite square complex matrices, and the noise parameter is a real number in the closed unit interval.",
+    "nonvacuity": "Uniform measurements are valid for each outcome size, and the uniform joint POVM realizes the fully noisy parameter for every pair. The displayed qubit projections and complementary uniform effects give legal candidate measurements.",
+    "preparer": "site-publication-05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
+    "reviewer": "site-review-j3PjI_wrLyJTSytcAATfLPfIQpXj3xILv1zx2Jh-4wY",
+    "source_sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3",
+    "target_digest": "6273cd1821d0871bd86566280f00c29d9bebc3be0f9c0cf6fc9e434a3a8f4994"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "§6.2, p. 43, Conjecture 6.6. See Eq. (7) on p. 5 for the dimension range and §7.3 on p. 51 for the qubit subcase.",
+    "path": "README.md",
+    "prior_credit": "Theorem 6.5 establishes the value for real qubit measurements and gives the Hadamard and padded computational-basis pair. Its compatibility degree remains the same over the complex field and under the stated extension to higher dimensions. Section 7.1 gives numerical evidence for the universal complex lower bound.",
+    "revision": "05c2c688e3d6be1f1a41dc0b5000200b617a2f37",
+    "sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3"
+  },
+  "source_digest": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3",
+  "sources": {
+    "README.md": {
+      "sha256": "8216c8d82c48b7c1c539ed2b531c9d94eda990c6bf353d6fbc994f0f1e4216b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev BluhmMeasurementEffect (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\n/-- A finite complex POVM. -/\ndef bluhmIsPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → BluhmMeasurementEffect d) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1\n\n/-- The two noisy POVMs must be marginals of the same joint POVM. -/\ndef bluhmPairCompatible {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : Prop :=\n  ∃ J : Fin 2 × Fin m → BluhmMeasurementEffect d,\n    bluhmIsPOVM J ∧\n      (∀ a, E a = ∑ b, J (a, b)) ∧\n      (∀ b, F b = ∑ a, J (a, b))\n\nnoncomputable def bluhmNoisyPOVM {d m : ℕ} (s : ℝ)\n    (M : Fin m → BluhmMeasurementEffect d) : Fin m → BluhmMeasurementEffect d :=\n  fun a => s • M a + (1 - s) • ((1 / (m : ℂ)) • (1 : BluhmMeasurementEffect d))\n\nnoncomputable def bluhmPairFeasible {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : Set ℝ :=\n  {s | s ∈ Set.Icc 0 1 ∧ bluhmPairCompatible (bluhmNoisyPOVM s E) (bluhmNoisyPOVM s F)}\n\nnoncomputable def bluhmPairCompatibilityDegree {d m : ℕ}\n    (E : Fin 2 → BluhmMeasurementEffect d)\n    (F : Fin m → BluhmMeasurementEffect d) : ℝ :=\n  sSup (bluhmPairFeasible E F)\n\ndef bluhmPairCompatibilityDegrees (d m : ℕ) : Set ℝ :=\n  {t | ∃ (E : Fin 2 → BluhmMeasurementEffect d) (F : Fin m → BluhmMeasurementEffect d),\n    bluhmIsPOVM E ∧ bluhmIsPOVM F ∧ bluhmPairCompatibilityDegree E F = t}\n\n/-- Use the leading qubit block and the uniform effect on the orthogonal complement. -/\nnoncomputable def bluhmEmbedQubitEffect (d m : ℕ) (A : BluhmMeasurementEffect 2) :\n    BluhmMeasurementEffect d :=\n  let uniform := (1 / (m : ℂ)) • (1 : BluhmMeasurementEffect d)\n  Matrix.of fun i j =>\n    if h : i.val < 2 ∧ j.val < 2 then A ⟨i.val, h.1⟩ ⟨j.val, h.2⟩\n    else uniform i j\n\n/-- The two Hadamard projections in the order printed in Conjecture 6.6. -/\nnoncomputable def bluhmHadamardEffect (a : Fin 2) : BluhmMeasurementEffect 2 :=\n  Matrix.of fun i j => if a.val = 0 ∨ i = j then (1 / 2 : ℂ) else -(1 / 2 : ℂ)\n\n/-- The projections onto the second and first coordinate, followed by zero effects. -/\nnoncomputable def bluhmComputationalEffect {m : ℕ} (b : Fin m) : BluhmMeasurementEffect 2 :=\n  Matrix.of fun i j =>\n    if (b.val = 0 ∧ i.val = 1 ∧ j.val = 1) ∨ (b.val = 1 ∧ i.val = 0 ∧ j.val = 0) then 1\n    else 0\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, Conjecture 6.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → 1 ≤ k →\n    let c := ((k : ℝ) - 1 + Real.sqrt ((k : ℝ) + 1)) / (2 * (k : ℝ))\n    let E : Fin 2 → BluhmMeasurementEffect d :=\n      fun a => bluhmEmbedQubitEffect d 2 (bluhmHadamardEffect a)\n    let F : Fin (k + 1) → BluhmMeasurementEffect d :=\n      fun b => bluhmEmbedQubitEffect d (k + 1) (bluhmComputationalEffect b)\n    IsLeast (bluhmPairCompatibilityDegrees d (k + 1)) c ∧\n      bluhmIsPOVM E ∧ bluhmIsPOVM F ∧ IsGreatest (bluhmPairFeasible E F) c\n",
+    "state": "preparing",
+    "target_digest": "6273cd1821d0871bd86566280f00c29d9bebc3be0f9c0cf6fc9e434a3a8f4994"
+  },
+  "target_id": "proposition"
+}
